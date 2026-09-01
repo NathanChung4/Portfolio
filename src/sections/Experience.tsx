@@ -7,7 +7,7 @@ const workExperience = [
     company: "AMD (Advanced Micro Devices)",
     role: "Software Engineer Intern",
     location: "Austin, TX",
-    dates: "Jan 2026 – Present",
+    dates: "Jan 2026 – Aug 2026",
     highlights: [
       {
         title:
