@@ -27,6 +27,48 @@
   }
 }
 
+@layer components {
+  /* Long-form article text (the typography plugin isn't installed, so this is hand-set). */
+  .article {
+    @apply text-base md:text-lg leading-relaxed text-white/80;
+  }
+  .article > * + * {
+    @apply mt-5;
+  }
+  .article h2 {
+    @apply font-serif text-2xl md:text-3xl text-white mt-14 leading-snug;
+  }
+  .article h3 {
+    @apply text-xl font-bold text-white mt-10;
+  }
+  .article h3 + p,
+  .article h2 + p {
+    @apply mt-3;
+  }
+  .article strong {
+    @apply text-white font-semibold;
+  }
+  .article ul {
+    @apply list-disc pl-6 space-y-2 marker:text-emerald-300;
+  }
+  .article a {
+    @apply text-emerald-300 underline underline-offset-4 hover:text-emerald-200;
+  }
+  .article table {
+    @apply w-full text-left text-sm md:text-base border-collapse;
+  }
+  .article th,
+  .article td {
+    @apply border-b border-white/10 py-3 pr-4;
+  }
+  .article th {
+    @apply text-white/60 font-semibold;
+  }
+  .article figure img {
+    @apply rounded-xl;
+  }
+}
+
 @layer utilities {
   .container {
     @apply lg:max-w-5xl;
