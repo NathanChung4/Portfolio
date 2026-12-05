@@ -1,4 +1,4 @@
-import laptopImage from "@/assets/images/laptop.png";
+import nathanPhoto from "@/assets/images/nathan.jpg";
 import Image from "next/image";
 import ArrowDown from "@/assets/icons/arrow-down.svg";
 import grainImage from "@/assets/images/grain.jpg";
@@ -30,13 +30,16 @@ export const HeroSection = () => {
       </div>
       <div className="container relative z-10">
         <div className="flex flex-col items-center">
-          <Image
-            src={laptopImage}
-            className="w-[100px] h-auto"
-            alt=""
-            priority
-          />
-          <div className="bg-gray-950 border border-gray-800 px-4 py-1.5 inline-flex items-center gap-4 rounded-lg">
+          <div className="rounded-full p-[3px] bg-gradient-to-br from-emerald-300 to-sky-400 shadow-[0_0_60px_rgba(110,231,183,0.25)]">
+            <Image
+              src={nathanPhoto}
+              alt="Nathan Chung"
+              priority
+              sizes="128px"
+              className="size-28 md:size-32 rounded-full object-cover border-4 border-gray-900"
+            />
+          </div>
+          <div className="mt-6 bg-gray-950 border border-gray-800 px-4 py-1.5 inline-flex items-center gap-4 rounded-lg">
             <div className="bg-green-500 size-2.5 rounded-full relative">
               <div className="bg-green-500 absolute inset-0 animate-ping-large rounded-full"></div>
             </div>

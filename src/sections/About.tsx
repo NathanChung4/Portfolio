@@ -21,7 +21,7 @@ import scikitLearnIcon from "@/assets/icons/scikitlearn.svg";
 import githubActionsIcon from "@/assets/icons/githubactions.svg";
 import tailwindIcon from "@/assets/icons/tailwindcss.svg";
 import Keller from "@/assets/images/mapOne.png";
-import smileImage from "@/assets/images/smile.png";
+import nathanPhoto from "@/assets/images/nathan.jpg";
 import { CardHeader } from "@/components/CardHeader";
 import { useState } from "react";
 
@@ -204,10 +204,10 @@ export const AboutSection = () => {
                 <div className="absolute inset-0 rounded-full bg-gradient-to-r from-emerald-300 to-sky-400 -z-20 animate-ping [animation-duration:2s]"></div>
                 <div className="absolute inset-0 rounded-full bg-gradient-to-r from-emerald-300 to-sky-400 -z-10"></div>
                 <Image
-                  src={smileImage}
+                  src={nathanPhoto}
                   alt=""
-                  className="w-16 h-17 pb-2.5 pl-0.5 object-contain rounded-full relative z-10"
-                  quality={100}
+                  sizes="72px"
+                  className="size-[72px] object-cover rounded-full relative z-10"
                 />
               </div>
             </Card>
