@@ -1,140 +1,127 @@
 "use client";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
 import LinkedInIcon from "@/assets/icons/linkedIn.svg";
 
+const SECTIONS = ["Home", "Experience", "Projects", "About", "Contact"] as const;
+
 export const Header = () => {
   const [activeItem, setActiveItem] = useState("Home");
   const pathname = usePathname();
+  const onArticles = pathname.startsWith("/articles");
 
-  const navItems = [
-    { name: "Home", href: pathname.startsWith('/articles') ? "/" : "#home", isInternal: !pathname.startsWith('/articles') },
-    { name: "Experience", href: pathname.startsWith('/articles') ? "/#experience" : "#experience", isInternal: !pathname.startsWith('/articles') },
-    { name: "Projects", href: pathname.startsWith('/articles') ? "/#projects" : "#projects", isInternal: !pathname.startsWith('/articles') },
-    { name: "About", href: pathname.startsWith('/articles') ? "/#about" : "#about", isInternal: !pathname.startsWith('/articles') },
-    { name: "Contact", href: pathname.startsWith('/articles') ? "/#contact" : "#contact", isInternal: !pathname.startsWith('/articles') },
-    { name: "Articles", href: "/articles", isInternal: false },
-  ];
+  // Built once per route, so the scroll listener below isn't re-attached on every render.
+  const navItems = useMemo(
+    () => [
+      ...SECTIONS.map((name) => {
+        const id = name.toLowerCase();
+        return {
+          name,
+          id,
+          href: onArticles ? (name === "Home" ? "/" : `/#${id}`) : `#${id}`,
+          isInternal: !onArticles,
+        };
+      }),
+      { name: "Articles", id: "articles", href: "/articles", isInternal: false },
+    ],
+    [onArticles]
+  );
 
   useEffect(() => {
-    // Set active item based on current pathname
-    if (pathname.startsWith('/articles')) {
+    if (onArticles) {
       setActiveItem("Articles");
       return;
     }
-    
-    // Only set up scroll listener on home page
-    if (pathname !== '/') {
-      return;
-    }
+    if (pathname !== "/") return;
 
     const handleScroll = () => {
-      const sections = navItems.filter(item => item.isInternal).map(item => ({
-        name: item.name,
-        element: document.getElementById(item.href.substring(1))
-      }));
-
-      const scrollPosition = window.scrollY;
       const windowHeight = window.innerHeight;
       const documentHeight = document.documentElement.scrollHeight;
 
-      // Check if we're near the bottom of the page (Contact section)
+      // Near the bottom of the page, Contact is the last thing on screen.
       if (window.scrollY + windowHeight >= documentHeight - 200) {
         setActiveItem("Contact");
         return;
       }
 
-      // Find the section that's currently most visible
+      // Pick the section with the most area on screen.
+      const viewportTop = window.scrollY + 100; // header offset
+      const viewportBottom = window.scrollY + windowHeight;
       let maxVisibleArea = 0;
       let mostVisibleSection = "Home";
 
-      for (const section of sections) {
-        if (section.element) {
-          const sectionTop = section.element.offsetTop;
-          const sectionBottom = sectionTop + section.element.offsetHeight;
-          const viewportTop = scrollPosition + 100; // Header offset
-          const viewportBottom = scrollPosition + windowHeight;
-
-          // Calculate visible area of this section
-          const visibleTop = Math.max(sectionTop, viewportTop);
-          const visibleBottom = Math.min(sectionBottom, viewportBottom);
-          const visibleArea = Math.max(0, visibleBottom - visibleTop);
-
-          if (visibleArea > maxVisibleArea) {
-            maxVisibleArea = visibleArea;
-            mostVisibleSection = section.name;
-          }
+      for (const item of navItems) {
+        if (!item.isInternal) continue;
+        const el = document.getElementById(item.id);
+        if (!el) continue;
+        const top = el.offsetTop;
+        const bottom = top + el.offsetHeight;
+        const visible = Math.max(0, Math.min(bottom, viewportBottom) - Math.max(top, viewportTop));
+        if (visible > maxVisibleArea) {
+          maxVisibleArea = visible;
+          mostVisibleSection = item.name;
         }
       }
-
       setActiveItem(mostVisibleSection);
     };
 
-    window.addEventListener('scroll', handleScroll);
-    handleScroll(); // Check initial position
-
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, [pathname, navItems]);
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    handleScroll();
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, [pathname, onArticles, navItems]);
 
   return (
-    <div className="flex justify-center items-center fixed top-3 w-full z-10">
-      <nav className="flex gap-1 p-0.5 border border-white/15 rounded-full bg-white/10 backdrop-blur">
+    <header className="flex justify-center items-center fixed top-3 w-full z-20 px-2">
+      <nav
+        aria-label="Main"
+        className="flex gap-0.5 md:gap-1 p-0.5 border border-white/15 rounded-full bg-gray-900/60 backdrop-blur"
+      >
         {navItems.map((item) => {
           const isActive = activeItem === item.name;
-          const baseClasses = `nav-item transition-none ${
-            isActive
-              ? "bg-white text-gray-900"
-              : "text-white"
-          }`;
+          const className = `nav-item transition-none ${
+            isActive ? "bg-white text-gray-900 hover:bg-white hover:text-gray-900" : "text-white"
+          } ${item.name === "Home" ? "hidden min-[420px]:inline-block" : ""}`;
 
           if (item.isInternal) {
             return (
               <a
                 key={item.name}
                 href={item.href}
-                className={baseClasses}
+                className={className}
+                aria-current={isActive ? "true" : undefined}
                 onClick={(e) => {
                   e.preventDefault();
                   setActiveItem(item.name);
-                  
-                  // Smooth scroll to the section
-                  const targetId = item.href.substring(1); // Remove the #
-                  const targetElement = document.getElementById(targetId);
-                  if (targetElement) {
-                    targetElement.scrollIntoView({
-                      behavior: 'smooth',
-                      block: 'start'
-                    });
-                  }
+                  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+                  document
+                    .getElementById(item.id)
+                    ?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+                  history.replaceState(null, "", item.href);
                 }}
               >
                 {item.name}
               </a>
             );
-          } else {
-            return (
-              <Link
-                key={item.name}
-                href={item.href}
-                className={baseClasses}
-              >
-                {item.name}
-              </Link>
-            );
           }
+          return (
+            <Link key={item.name} href={item.href} className={className}>
+              {item.name}
+            </Link>
+          );
         })}
       </nav>
-      
-      <div className="fixed top-3 right-3">
+
+      <div className="fixed top-3 right-3 hidden lg:block">
         <a
           href="https://www.linkedin.com/in/nathan-chung4/"
           target="_blank"
           rel="noopener noreferrer"
+          aria-label="Nathan Chung on LinkedIn"
           className="flex items-center justify-center w-10 h-10 bg-white/10 backdrop-blur border border-white/15 rounded-full hover:bg-white/20 transition-colors"
         >
           <LinkedInIcon className="w-5 h-5 fill-[url(#linkedin-icon-gradient)]" />
-          <svg className="size-0 absolute">
+          <svg className="size-0 absolute" aria-hidden="true">
             <linearGradient id="linkedin-icon-gradient">
               <stop offset="0%" stopColor="rgb(110 231 183)" />
               <stop offset="100%" stopColor="rgb(56 189 248)" />
@@ -142,6 +129,6 @@ export const Header = () => {
           </svg>
         </a>
       </div>
-    </div>
+    </header>
   );
 };

@@ -38,7 +38,7 @@ export const ContactSection = () => {
                 to reach out at{" "}
                 <a
                   href="mailto:nathanwjchung@gmail.com"
-                  className="font-semibold underline"
+                  className="font-semibold underline inline-block py-1"
                 >
                   nathanwjchung@gmail.com
                 </a>

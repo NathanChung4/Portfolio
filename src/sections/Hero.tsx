@@ -117,38 +117,42 @@ export const HeroSection = () => {
           <Image
             src={laptopImage}
             className="w-[100px] h-auto"
-            alt="Person peeking from behind laptop"
+            alt=""
+            priority
           />
           <div className="bg-gray-950 border border-gray-800 px-4 py-1.5 inline-flex items-center gap-4 rounded-lg">
             <div className="bg-green-500 size-2.5 rounded-full relative">
               <div className="bg-green-500 absolute inset-0 animate-ping-large rounded-full"></div>
             </div>
             <div className="text-sm font-medium">
-              CS Student @ Texas A&amp;M
+              Open to Summer 2027 SWE internships
             </div>
           </div>
         </div>
-        <div className="max-w-lg mx-auto">
+        <div className="max-w-xl mx-auto">
           <h1 className="font-serif text-3xl md:text-5xl text-center mt-8 tracking-wide">
             Hi! I&apos;m Nathan 🚀
           </h1>
           <p className="mt-4 text-center text-white/60 md:text-lg">
-            Computer Science student at Texas A&amp;M, building AI-powered
-            tools, backend systems, and full-stack applications.
+            CS student at Texas A&amp;M and former software engineer intern at
+            AMD. I build backend systems and AI tooling, and I contribute to
+            Apache Arrow.
           </p>
         </div>
         <div className="flex flex-col md:flex-row justify-center items-center mt-8 gap-4">
-          <a href="#projects">
-            <button className="inline-flex items-center gap-2 border border-white/15 px-6 h-12 rounded-xl transition duration-200 hover:-translate-y-1 hover:shadow-lg hover:shadow-emerald-300/50">
-              <span className="font-semibold">Explore My Work</span>
-              <ArrowDown className="size-4" />
-            </button>
+          <a
+            href="#projects"
+            className="inline-flex items-center gap-2 border border-white/15 px-6 h-12 rounded-xl font-semibold transition duration-200 hover:-translate-y-1 hover:shadow-lg hover:shadow-emerald-300/50 active:scale-[.97]"
+          >
+            <span>Explore My Work</span>
+            <ArrowDown className="size-4" />
           </a>
-          <a href="#contact">
-            <button className="inline-flex items-center gap-2 border border-white bg-white text-gray-900 h-12 px-6 rounded-xl transition duration-200 hover:-translate-y-1">
-              <span>👋</span>
-              <span className="font-semibold">Let&apos;s Connect</span>
-            </button>
+          <a
+            href="#contact"
+            className="inline-flex items-center gap-2 border border-white bg-white text-gray-900 h-12 px-6 rounded-xl font-semibold transition duration-200 hover:-translate-y-1 active:scale-[.97]"
+          >
+            <span aria-hidden="true">👋</span>
+            <span>Let&apos;s Connect</span>
           </a>
         </div>
 
@@ -157,6 +161,8 @@ export const HeroSection = () => {
             href="/resume.pdf"
             target="_blank"
             rel="noopener noreferrer"
+            aria-label="Résumé (PDF)"
+            title="Résumé"
             className="flex items-center justify-center w-12 h-12 bg-white/10 backdrop-blur border border-white/15 rounded-full hover:bg-white/20 transition-colors"
           >
             <CvIcon className="w-6 h-6 fill-[url(#cv-icon-gradient)]" />
@@ -165,6 +171,8 @@ export const HeroSection = () => {
             href="https://www.linkedin.com/in/nathan-chung4/"
             target="_blank"
             rel="noopener noreferrer"
+            aria-label="LinkedIn"
+            title="LinkedIn"
             className="flex items-center justify-center w-12 h-12 bg-white/10 backdrop-blur border border-white/15 rounded-full hover:bg-white/20 transition-colors"
           >
             <LinkedInIcon className="w-6 h-6 fill-[url(#linkedin-hero-icon-gradient)]" />
@@ -173,13 +181,15 @@ export const HeroSection = () => {
             href="https://github.com/NathanChung4"
             target="_blank"
             rel="noopener noreferrer"
+            aria-label="GitHub"
+            title="GitHub"
             className="flex items-center justify-center w-12 h-12 bg-white/10 backdrop-blur border border-white/15 rounded-full hover:bg-white/20 transition-colors"
           >
             <GithubIcon className="w-6 h-6 [&>g]:fill-[url(#github-icon-gradient)] [&>g>path]:fill-[url(#github-icon-gradient)]" />
           </a>
 
           {/* SVG Gradients */}
-          <svg className="size-0 absolute">
+          <svg className="size-0 absolute" aria-hidden="true">
             <linearGradient id="cv-icon-gradient">
               <stop offset="0%" stopColor="rgb(110 231 183)" />
               <stop offset="100%" stopColor="rgb(56 189 248)" />

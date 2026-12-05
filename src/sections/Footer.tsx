@@ -22,8 +22,8 @@ export const Footer = () => {
       <div className="border-t border-white/15"></div>
       <div className="max-w-full px-11 relative z-10">
         <div className="py-6 text-sm flex flex-col md:flex-row justify-between items-center gap-4 md:gap-8">
-          <div className="text-white/40">
-            &copy; 2026 Nathan Chung. All rights reserved.
+          <div className="text-white/60">
+            &copy; {new Date().getFullYear()} Nathan Chung
           </div>
           <nav className="flex flex-col md:flex-row items-center gap-4 md:gap-8">
             {footerLinks.map((link) => (
@@ -32,7 +32,7 @@ export const Footer = () => {
                 key={link.title}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 hover:underline"
+                className="inline-flex items-center gap-1.5 py-2 hover:underline"
               >
                 <span className="font-semibold">{link.title}</span>
                 <ArrowUpRightIcon className="size-4" />

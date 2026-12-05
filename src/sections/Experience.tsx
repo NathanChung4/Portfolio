@@ -11,15 +11,15 @@ const workExperience = [
     highlights: [
       {
         title:
-          "Building Python feature-validation tooling for CPU power management on AMD's next-generation EPYC server platform (Venice), enabling repeatable regression testing across 10+ silicon features",
+          "Architected an AI agent that generates DOE test configurations from firmware specs across 10+ CPU power features, and built the scoring layer for closed-loop Bayesian hardware optimization",
       },
       {
         title:
-          "Built dual-socket, multi-IOD support from scratch, expanding the team's validation coverage across system topologies",
+          "Engineered multi-IOD and dual-socket support from scratch for EPYC validation infrastructure, redesigning register access and hardware abstractions for automated regression testing on multi-socket Linux systems",
       },
       {
         title:
-          "Built AI-powered tools that auto-generate test configurations from specifications, reducing manual setup for a team spanning the US, Malaysia, and India",
+          "Built a Python/Grafana performance regression tracker for ROCm nightly builds that flags 3%+ regressions in CI, cutting manual triage by 12 hours a week",
       },
     ],
   },

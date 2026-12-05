@@ -5,100 +5,148 @@ import imageTwo from "@/assets/images/imageDos.png";
 import Image, { type StaticImageData } from "next/image";
 import CheckCircleIcon from "@/assets/icons/check-circle.svg";
 import ArrowUpRightIcon from "@/assets/icons/arrow-up-right.svg";
-import grainImage from "@/assets/images/grain.jpg";
 import { SectionHeader } from "@/components/SectionHeader";
 import { Card } from "@/components/Card";
 
+type ProjectLink = { label: string; href: string };
+
 type PortfolioProject = {
-  company: string;
+  kind: string;
   title: string;
-  results: { title: string }[];
-  link: string;
-  buttonText: string;
-  repoLink?: string;
-  image: StaticImageData;
+  stack: string[];
+  results: string[];
+  primary: ProjectLink;
+  secondary?: ProjectLink;
+  image?: StaticImageData;
+  visual?: "arrow-diff";
 };
 
 const portfolioProjects: PortfolioProject[] = [
   {
-    company: "Personal Project",
+    kind: "Personal Project",
     title: "DocAgent",
+    stack: ["Python", "FastAPI", "Postgres", "pgvector", "Docker", "GitHub Actions"],
     results: [
-      {
-        title:
-          "Full-stack RAG system on async FastAPI + Postgres/pgvector with streaming answers, source citations, and validated agentic tool use",
-      },
-      {
-        title:
-          "239 tests running against real Postgres in CI, with a 50-question eval suite gating PRs on quality regression (93% answer correctness)",
-      },
-      {
-        title:
-          "Dockerized and deployed as a public live demo on Hugging Face Spaces with sub-500ms first-token latency",
-      },
+      "Full-stack RAG system on async FastAPI + Postgres/pgvector with SSE streaming answers, source citations, and validated agentic tool use",
+      "239 tests against real Postgres in CI, plus a 50-question eval suite that gates PRs on quality (cross-encoder reranking: +21 points retrieval rank, 93% answer correctness)",
+      "Dockerized and live on Hugging Face Spaces with sub-500 ms first-token latency",
     ],
-    link: "https://huggingface.co/spaces/nathanwjchung/docagent",
-    buttonText: "Try Live Demo",
-    repoLink: "https://github.com/NathanChung4/docagent",
+    primary: {
+      label: "Try Live Demo",
+      href: "https://huggingface.co/spaces/nathanwjchung/docagent",
+    },
+    secondary: { label: "View Code", href: "https://github.com/NathanChung4/docagent" },
     image: docagentImage,
   },
   {
-    company: "Personal Project",
+    kind: "Personal Project",
     title: "Financial Transaction Engine",
+    stack: ["Go", "PostgreSQL", "Docker", "Prometheus", "Grafana"],
     results: [
-      {
-        title:
-          "Immutable double-entry ledger engine in Go with idempotent transfers/reversals and authorize→capture→release fund holds, race-detector-clean under concurrent load",
-      },
-      {
-        title:
-          "Found, root-caused, and fixed a real concurrency bug under -race, documented as a full incident-style write-up with root-cause analysis",
-      },
-      {
-        title:
-          "Chaos-tested for crash safety (SIGKILL mid-transaction) with zero lost or duplicated money, backed by Prometheus RED metrics and a provisioned Grafana dashboard",
-      },
+      "Immutable double-entry ledger with exactly-once, idempotent transfers via ordered row locking: 5,630 transfers/s (11× target) with 0 errors across 170K+ requests",
+      "Bug-hunt suite that reproduces 5 concurrency and idempotency hazards (deadlocks, overspend, non-atomic writes) with before/after tests proving each fix",
+      "Crash safety checked by SIGKILL chaos testing: no lost or duplicated money, with Prometheus RED metrics on a provisioned Grafana dashboard",
     ],
-    link: "https://github.com/NathanChung4/financial-transaction-engine",
-    buttonText: "View on GitHub",
+    primary: {
+      label: "View on GitHub",
+      href: "https://github.com/NathanChung4/financial-transaction-engine",
+    },
     image: financialTransactionEngineImage,
   },
   {
-    company: "Personal Project",
-    title: "TelemetryBench",
+    kind: "Open Source · Merged",
+    title: "Apache Arrow",
+    stack: ["C++", "Parquet", "CMake", "GoogleTest"],
     results: [
-      {
-        title:
-          "Containerized full-stack app (FastAPI + Streamlit + SQLAlchemy/SQLite) that ingests raw DAQ CSVs from hardware parameter sweeps",
-      },
-      {
-        title:
-          "8 REST endpoints for sweep ingestion, multi-run comparison, time-series queries, and anomaly scoring",
-      },
-      {
-        title:
-          "ML-based run-quality scoring with a scikit-learn Isolation Forest that catches drift cases static thresholds miss",
-      },
+      "Refactored Parquet C++'s hand-built JSON serialization (8 logical types) onto Arrow's structured JsonWriter, fixing a latent invalid-JSON escaping bug",
+      "Extended JsonWriter with a new GetPrettyString() method after maintainer review widened the fix's scope",
+      "Resolved a merge conflict with a concurrent fix and got the PR merged into a 16k-star project",
     ],
-    link: "https://github.com/NathanChung4/telemetry-bench",
-    buttonText: "View on GitHub",
+    primary: {
+      label: "View Merged PR",
+      href: "https://github.com/apache/arrow/pull/50877",
+    },
+    visual: "arrow-diff",
+  },
+  {
+    kind: "Personal Project",
+    title: "TelemetryBench",
+    stack: ["Python", "FastAPI", "Streamlit", "SQLAlchemy", "scikit-learn", "Docker"],
+    results: [
+      "Containerized full-stack app (FastAPI + Streamlit + SQLAlchemy/SQLite) that ingests raw DAQ CSVs from hardware parameter sweeps into a normalized 3-table schema",
+      "8 REST endpoints for sweep ingestion, multi-run comparison, time-series queries, and anomaly scoring",
+      "Run-quality scoring with a scikit-learn Isolation Forest that catches drift (normal average, high variance) that static thresholds miss",
+    ],
+    primary: {
+      label: "View on GitHub",
+      href: "https://github.com/NathanChung4/telemetry-bench",
+    },
     image: telemetryBenchImage,
   },
   {
-    company: "Arkane Digital",
+    kind: "Arkane Digital",
     title: "Arkane Digital Website",
+    stack: ["Raikoo", "Design-to-code"],
     results: [
-      { title: "Helped build the official Arkane Digital website" },
-      {
-        title:
-          "Shipped during my software engineering internship using the Raikoo design-to-code platform",
-      },
+      "Helped build the official Arkane Digital website",
+      "Shipped during my software engineering internship using the Raikoo design-to-code platform",
     ],
-    link: "https://www.arkanedigital.com/",
-    buttonText: "Visit Live Site",
+    primary: { label: "Visit Live Site", href: "https://www.arkanedigital.com/" },
     image: imageTwo,
   },
 ];
+
+// A real excerpt from the merged PR (cpp/src/parquet/types.cc).
+const arrowDiff: { sign: "-" | "+" | " "; code: string }[] = [
+  { sign: " ", code: "std::string Decimal::ToJSON() const {" },
+  { sign: "-", code: '  std::stringstream json;' },
+  { sign: "-", code: '  json << R"({"Type": "Decimal", "precision": )"' },
+  { sign: "-", code: '       << precision_ << R"(, "scale": )" << scale_ << "}";' },
+  { sign: "-", code: "  return json.str();" },
+  { sign: "+", code: "  ::arrow::json::JsonWriter writer;" },
+  { sign: "+", code: "  writer.StartObject();" },
+  { sign: "+", code: '  writer.StringField("Type", "Decimal");' },
+  { sign: "+", code: '  writer.IntField("precision", precision_);' },
+  { sign: "+", code: '  writer.IntField("scale", scale_);' },
+  { sign: "+", code: "  writer.EndObject();" },
+  { sign: "+", code: "  PARQUET_ASSIGN_OR_THROW(auto json, writer.GetString());" },
+  { sign: "+", code: "  return std::string(json);" },
+  { sign: " ", code: "}" },
+];
+
+const ArrowDiffPanel = () => (
+  <div className="mt-8 lg:mt-0 lg:absolute lg:inset-y-0 lg:left-0 lg:w-[560px] rounded-t-xl lg:rounded-tr-none lg:rounded-l-xl border border-white/10 bg-gray-950/80 overflow-hidden shadow-2xl">
+    <div className="flex items-center gap-2 px-4 py-3 border-b border-white/10 text-xs text-white/60">
+      <span className="size-2.5 rounded-full bg-white/15" />
+      <span className="size-2.5 rounded-full bg-white/15" />
+      <span className="size-2.5 rounded-full bg-white/15" />
+      <span className="ml-2 font-mono">cpp/src/parquet/types.cc</span>
+      <span className="ml-auto rounded-full bg-violet-500/20 text-violet-200 px-2 py-0.5 font-semibold">
+        Merged
+      </span>
+    </div>
+    <pre className="text-xs leading-relaxed font-mono py-3 overflow-x-auto">
+      {arrowDiff.map((line, i) => (
+        <div
+          key={i}
+          className={
+            line.sign === "+"
+              ? "bg-emerald-400/10 text-emerald-200 px-4"
+              : line.sign === "-"
+              ? "bg-rose-400/10 text-rose-200/80 px-4"
+              : "text-white/60 px-4"
+          }
+        >
+          <span className="select-none inline-block w-4 opacity-60">{line.sign}</span>
+          {line.code}
+        </div>
+      ))}
+    </pre>
+  </div>
+);
+
+const buttonBase =
+  "h-12 w-full md:w-auto px-6 rounded-xl font-semibold inline-flex items-center justify-center gap-2 transition duration-200 hover:-translate-y-1 hover:shadow-lg hover:shadow-emerald-300/50 active:scale-[.97]";
 
 export const ProjectsSection = () => {
   return (
@@ -106,8 +154,8 @@ export const ProjectsSection = () => {
       <div className="container">
         <SectionHeader
           title="Featured Projects"
-          subtitle="Real-world Results"
-          description="See how I transformed concepts into engaging digital experiences."
+          subtitle="What I've Built"
+          description="Systems I designed, tested, and measured end to end, plus my open-source work."
         />
         <div className="flex flex-col mt-10 md:mt-20 gap-20">
           {portfolioProjects.map((project) => (
@@ -118,54 +166,67 @@ export const ProjectsSection = () => {
               <div className="lg:grid lg:grid-cols-2 lg:gap-16">
                 <div className="lg:pb-16">
                   <div className="bg-gradient-to-r from-emerald-300 to-sky-400 inline-flex gap-2 font-bold uppercase tracking-widest text-sm text-transparent bg-clip-text">
-                    <span>{project.company}</span>
+                    <span>{project.kind}</span>
                   </div>
                   <h3 className="font-serif text-2xl mt-2 md:mt-5 md:text-4xl">
                     {project.title}
                   </h3>
+                  <ul className="flex flex-wrap gap-2 mt-4" aria-label="Tech stack">
+                    {project.stack.map((tech) => (
+                      <li
+                        key={tech}
+                        className="text-xs font-semibold text-white/70 border border-white/15 rounded-full px-2.5 py-1"
+                      >
+                        {tech}
+                      </li>
+                    ))}
+                  </ul>
                   <hr className="border-t-2 border-white/5 mt-4 md:mt-5" />
                   <ul className="flex flex-col gap-4 mt-4 md:mt-5">
                     {project.results.map((result, index) => (
                       <li
-                        className="flex gap-2 text-sm md:text-base text-white/50"
+                        className="flex gap-2 text-sm md:text-base text-white/60"
                         key={index}
                       >
-                        <CheckCircleIcon className="size-5 md:size-6" />
-                        <span>{result.title}</span>
+                        <CheckCircleIcon className="size-5 md:size-6 shrink-0" />
+                        <span>{result}</span>
                       </li>
                     ))}
                   </ul>
                   <div className="flex flex-col md:flex-row gap-4 mt-8">
                     <a
-                      href={project.link}
+                      href={project.primary.href}
                       target="_blank"
                       rel="noopener noreferrer"
+                      className={`${buttonBase} bg-white text-gray-950`}
                     >
-                      <button className="bg-white text-gray-950 h-12 w-full md:w-auto px-6 rounded-xl font-semibold inline-flex items-center justify-center gap-2 transition duration-200 hover:-translate-y-1 hover:shadow-lg hover:shadow-emerald-300/50">
-                        <span>{project.buttonText}</span>
-                        <ArrowUpRightIcon className="size-4" />
-                      </button>
+                      <span>{project.primary.label}</span>
+                      <ArrowUpRightIcon className="size-4" />
                     </a>
-                    {project.repoLink && (
+                    {project.secondary && (
                       <a
-                        href={project.repoLink}
+                        href={project.secondary.href}
                         target="_blank"
                         rel="noopener noreferrer"
+                        className={`${buttonBase} border border-white/15`}
                       >
-                        <button className="border border-white/15 h-12 w-full md:w-auto px-6 rounded-xl font-semibold inline-flex items-center justify-center gap-2 transition duration-200 hover:-translate-y-1 hover:shadow-lg hover:shadow-emerald-300/50">
-                          <span>View Code</span>
-                          <ArrowUpRightIcon className="size-4" />
-                        </button>
+                        <span>{project.secondary.label}</span>
+                        <ArrowUpRightIcon className="size-4" />
                       </a>
                     )}
                   </div>
                 </div>
                 <div className="relative">
-                  <Image
-                    src={project.image}
-                    alt={project.title}
-                    className="mt-8 -mb-4 md:-mb-0 lg:mt-0 lg:absolute lg:h-full lg:w-auto lg:max-w-none"
-                  />
+                  {project.image ? (
+                    <Image
+                      src={project.image}
+                      alt={`Screenshot of ${project.title}`}
+                      sizes="(min-width: 1200px) 600px, 100vw"
+                      className="mt-8 -mb-4 md:-mb-0 lg:mt-0 lg:absolute lg:h-full lg:w-auto lg:max-w-none"
+                    />
+                  ) : project.visual === "arrow-diff" ? (
+                    <ArrowDiffPanel />
+                  ) : null}
                 </div>
               </div>
             </Card>

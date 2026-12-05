@@ -26,7 +26,7 @@ import Keller from "@/assets/images/mapOne.png"
 import smileImage from "@/assets/images/smile.png";
 import { CardHeader } from "@/components/CardHeader";
 import { ToolboxItems } from "@/components/ToolboxItems";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { useRef, useEffect, useState, useCallback } from "react";
 
 const toolboxItems = [
@@ -166,6 +166,7 @@ export const AboutSection = () => {
   const [containerDimensions, setContainerDimensions] = useState({ width: 0, height: 0 });
   const [isInitialized, setIsInitialized] = useState(false);
   const [currentBookIndex, setCurrentBookIndex] = useState(0);
+  const reduceMotion = useReducedMotion();
 
   const nextBook = () => {
     setCurrentBookIndex((prev) => (prev + 1) % books.length);
@@ -197,7 +198,7 @@ export const AboutSection = () => {
         <SectionHeader
           title="A Glimpse Into My World"
           subtitle="About Me"
-          description="I grew up in Keller, Texas, and I'm now studying Computer Science at Texas A&M, previously interning at AMD in Austin. Outside of code, I'm usually playing basketball, cooking, or reading."
+          description="I grew up in Keller, Texas, and I'm studying Computer Science at Texas A&M. I spent most of 2026 as a software engineer intern at AMD in Austin. Outside of code, I'm usually playing basketball, cooking, or reading."
         />
         <div className="mt-20 flex flex-col gap-8">
           <div className="grid grid-cols-1 gap-8 md:grid-cols-5 md:gap-8 lg:grid-cols-3">
@@ -244,7 +245,7 @@ export const AboutSection = () => {
                     <button
                       key={index}
                       onClick={() => setCurrentBookIndex(index)}
-                      className={`w-3 h-3 rounded-full transition-colors ${
+                      className={`relative w-3 h-3 rounded-full transition-colors after:absolute after:-inset-1.5 after:content-[''] ${
                         index === currentBookIndex 
                           ? 'bg-white' 
                           : 'bg-white/30 hover:bg-white/50'
@@ -258,7 +259,7 @@ export const AboutSection = () => {
             <Card className="h-[320px] md:col-span-3 overflow-hidden lg:col-span-2">
               <CardHeader
                 title="My Toolbox"
-                description="Explore the technologies and tools I use to craft exceptional digital experiences."
+                description="The languages, frameworks, and tools I reach for most."
                 className="md:py-0"
               />
               <div className="mt-6 -mx-8 md:-mx-10 lg:-mx-20">
@@ -279,7 +280,7 @@ export const AboutSection = () => {
             <Card className="h-[320px] p-0 flex flex-col md:col-span-3 lg:col-span-2">
               <CardHeader
                 title="Beyond the Code"
-                description="Explore my interests and hobbies beyond the digital realm."
+                description="What I’m up to when I’m not coding."
                 className="sm:px-4 px-2 py-6 md:py-0"
               />
               <div className="relative flex-1 pl-4 pr-8 lg:pl-2" ref={constraintRef}>
@@ -296,7 +297,7 @@ export const AboutSection = () => {
                         y: (index * 30) % maxY,
                       }}
                       animate={
-                        isInitialized && containerDimensions.width > 0
+                        !reduceMotion && isInitialized && containerDimensions.width > 0
                           ? {
                               x: [
                                 (index * 50) % maxX,
@@ -335,7 +336,7 @@ export const AboutSection = () => {
             <Card className="h-[320px] !p-0 relative md:col-span-2 overflow-hidden lg:col-span-1">
               <Image
                 src={Keller}
-                alt="Map"
+                alt="Map of Keller, Texas, where I grew up"
                 className="h-full w-full object-cover object-center"
                 quality={100}
                 priority
@@ -345,7 +346,7 @@ export const AboutSection = () => {
                 <div className="absolute inset-0 rounded-full bg-gradient-to-r from-emerald-300 to-sky-400 -z-10"></div>
                 <Image
                   src={smileImage}
-                  alt="Smiling Memoji"
+                  alt=""
                   className="w-16 h-17 pb-2.5 pl-0.5 object-contain rounded-full relative z-10"
                   quality={100}
                   priority
