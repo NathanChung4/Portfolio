@@ -39,6 +39,13 @@ export const Header = () => {
       const windowHeight = window.innerHeight;
       const documentHeight = document.documentElement.scrollHeight;
 
+      // At the very top it's always Home, even before images have loaded
+      // and the page has reached its full height.
+      if (window.scrollY < 50) {
+        setActiveItem("Home");
+        return;
+      }
+
       // Near the bottom of the page, Contact is the last thing on screen.
       if (window.scrollY + windowHeight >= documentHeight - 200) {
         setActiveItem("Contact");
@@ -67,8 +74,12 @@ export const Header = () => {
     };
 
     window.addEventListener("scroll", handleScroll, { passive: true });
+    window.addEventListener("load", handleScroll);
     handleScroll();
-    return () => window.removeEventListener("scroll", handleScroll);
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("load", handleScroll);
+    };
   }, [pathname, onArticles, navItems]);
 
   return (
