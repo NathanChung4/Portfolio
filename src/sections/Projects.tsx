@@ -1,6 +1,7 @@
 import docagentImage from "@/assets/images/docagent.png";
 import financialTransactionEngineImage from "@/assets/images/financial-transaction-engine.png";
 import telemetryBenchImage from "@/assets/images/telemetry-bench.png";
+import marketMakingImage from "@/assets/images/market-making-simulator.png";
 import imageTwo from "@/assets/images/imageDos.png";
 import Image, { type StaticImageData } from "next/image";
 import CheckCircleIcon from "@/assets/icons/check-circle.svg";
@@ -10,7 +11,7 @@ import { Card } from "@/components/Card";
 
 type ProjectLink = { label: string; href: string };
 
-type PortfolioProject = {
+type FeaturedProject = {
   kind: string;
   title: string;
   stack: string[];
@@ -18,10 +19,19 @@ type PortfolioProject = {
   primary: ProjectLink;
   secondary?: ProjectLink;
   image?: StaticImageData;
-  visual?: "arrow-diff";
+  visual?: "arrow-diff" | "latency-histogram";
 };
 
-const portfolioProjects: PortfolioProject[] = [
+type MoreProject = {
+  kind: string;
+  title: string;
+  summary: string;
+  stack: string[];
+  link: ProjectLink;
+  image: StaticImageData;
+};
+
+const featuredProjects: FeaturedProject[] = [
   {
     kind: "Personal Project",
     title: "DocAgent",
@@ -54,6 +64,21 @@ const portfolioProjects: PortfolioProject[] = [
     image: financialTransactionEngineImage,
   },
   {
+    kind: "Personal Project",
+    title: "Low-Latency Matching Engine",
+    stack: ["C++20", "CMake", "ASan/UBSan"],
+    results: [
+      "Price-time priority limit order book (limit, market, IOC, FOK, cancel, modify) with indexed price levels and O(1) hash-map cancels",
+      "30M+ orders/s on one core at 166 ns p99 latency, with every benchmark reproducible from a seed",
+      "Correctness proven by differential testing against a reference matcher on 2M+ seeded random orders, with injected-bug checks and sanitizer runs",
+    ],
+    primary: {
+      label: "View on GitHub",
+      href: "https://github.com/NathanChung4/cpp-matching-engine",
+    },
+    visual: "latency-histogram",
+  },
+  {
     kind: "Open Source · Merged",
     title: "Apache Arrow",
     stack: ["C++", "Parquet", "CMake", "GoogleTest"],
@@ -68,16 +93,28 @@ const portfolioProjects: PortfolioProject[] = [
     },
     visual: "arrow-diff",
   },
+];
+
+const moreProjects: MoreProject[] = [
+  {
+    kind: "Personal Project",
+    title: "Market-Making Simulator",
+    summary:
+      "Fixed-spread, inventory-skew and Avellaneda-Stoikov market makers on the same seeded order flow. Over 100 seeds, Avellaneda-Stoikov earned 21% more than a fixed spread.",
+    stack: ["Python", "NumPy", "FastAPI", "React"],
+    link: {
+      label: "View on GitHub",
+      href: "https://github.com/NathanChung4/market-making-simulator",
+    },
+    image: marketMakingImage,
+  },
   {
     kind: "Personal Project",
     title: "TelemetryBench",
-    stack: ["Python", "FastAPI", "Streamlit", "SQLAlchemy", "scikit-learn", "Docker"],
-    results: [
-      "Containerized full-stack app (FastAPI + Streamlit + SQLAlchemy/SQLite) that ingests raw DAQ CSVs from hardware parameter sweeps into a normalized 3-table schema",
-      "8 REST endpoints for sweep ingestion, multi-run comparison, time-series queries, and anomaly scoring",
-      "Run-quality scoring with a scikit-learn Isolation Forest that catches drift (normal average, high variance) that static thresholds miss",
-    ],
-    primary: {
+    summary:
+      "Ingests hardware sweep CSVs behind 8 REST endpoints and scores run quality with an Isolation Forest that catches drift static thresholds miss.",
+    stack: ["FastAPI", "Streamlit", "scikit-learn", "Docker"],
+    link: {
       label: "View on GitHub",
       href: "https://github.com/NathanChung4/telemetry-bench",
     },
@@ -86,12 +123,10 @@ const portfolioProjects: PortfolioProject[] = [
   {
     kind: "Arkane Digital",
     title: "Arkane Digital Website",
+    summary:
+      "Helped build the company's official site during my internship, using the Raikoo design-to-code platform.",
     stack: ["Raikoo", "Design-to-code"],
-    results: [
-      "Helped build the official Arkane Digital website",
-      "Shipped during my software engineering internship using the Raikoo design-to-code platform",
-    ],
-    primary: { label: "Visit Live Site", href: "https://www.arkanedigital.com/" },
+    link: { label: "Visit Live Site", href: "https://www.arkanedigital.com/" },
     image: imageTwo,
   },
 ];
@@ -114,17 +149,26 @@ const arrowDiff: { sign: "-" | "+" | " "; code: string }[] = [
   { sign: " ", code: "}" },
 ];
 
-const ArrowDiffPanel = () => (
-  <div className="mt-8 lg:mt-0 lg:absolute lg:inset-y-0 lg:left-0 lg:w-[560px] rounded-t-xl lg:rounded-tr-none lg:rounded-l-xl border border-white/10 bg-gray-950/80 overflow-hidden shadow-2xl">
-    <div className="flex items-center gap-2 px-4 py-3 border-b border-white/10 text-xs text-white/60">
-      <span className="size-2.5 rounded-full bg-white/15" />
-      <span className="size-2.5 rounded-full bg-white/15" />
-      <span className="size-2.5 rounded-full bg-white/15" />
-      <span className="ml-2 font-mono">cpp/src/parquet/types.cc</span>
+const panelClass =
+  "mt-8 lg:mt-0 lg:absolute lg:inset-y-0 lg:left-0 lg:w-[560px] rounded-t-xl lg:rounded-tr-none lg:rounded-l-xl border border-white/10 bg-gray-950/80 overflow-hidden shadow-2xl";
+
+const PanelBar = ({ label, badge }: { label: string; badge?: string }) => (
+  <div className="flex items-center gap-2 px-4 py-3 border-b border-white/10 text-xs text-white/60">
+    <span className="size-2.5 rounded-full bg-white/15" />
+    <span className="size-2.5 rounded-full bg-white/15" />
+    <span className="size-2.5 rounded-full bg-white/15" />
+    <span className="ml-2 font-mono">{label}</span>
+    {badge && (
       <span className="ml-auto rounded-full bg-violet-500/20 text-violet-200 px-2 py-0.5 font-semibold">
-        Merged
+        {badge}
       </span>
-    </div>
+    )}
+  </div>
+);
+
+const ArrowDiffPanel = () => (
+  <div className={panelClass}>
+    <PanelBar label="cpp/src/parquet/types.cc" badge="Merged" />
     <pre className="text-xs leading-relaxed font-mono py-3 overflow-x-auto">
       {arrowDiff.map((line, i) => (
         <div
@@ -145,6 +189,35 @@ const ArrowDiffPanel = () => (
   </div>
 );
 
+// The benchmark chart straight from the repo's results/latency_histogram.svg.
+const LatencyPanel = () => (
+  <div className={panelClass}>
+    <PanelBar label="results/latency_histogram.svg" />
+    {/* eslint-disable-next-line @next/next/no-img-element */}
+    <img
+      src="/images/matching-engine-latency.svg"
+      alt="Per-order latency histogram: p50 42 ns, p99 166 ns, p99.9 250 ns over 1,000,000 orders"
+      width={880}
+      height={500}
+      loading="lazy"
+      className="w-full h-auto"
+    />
+  </div>
+);
+
+const StackChips = ({ stack, label = "Tech stack" }: { stack: string[]; label?: string }) => (
+  <ul className="flex flex-wrap gap-2" aria-label={label}>
+    {stack.map((tech) => (
+      <li
+        key={tech}
+        className="text-xs font-semibold text-white/70 border border-white/15 rounded-full px-2.5 py-1"
+      >
+        {tech}
+      </li>
+    ))}
+  </ul>
+);
+
 const buttonBase =
   "h-12 w-full md:w-auto px-6 rounded-xl font-semibold inline-flex items-center justify-center gap-2 transition duration-200 hover:-translate-y-1 hover:shadow-lg hover:shadow-emerald-300/50 active:scale-[.97]";
 
@@ -158,7 +231,7 @@ export const ProjectsSection = () => {
           description="Systems I designed, tested, and measured end to end, plus my open-source work."
         />
         <div className="flex flex-col mt-10 md:mt-20 gap-20">
-          {portfolioProjects.map((project) => (
+          {featuredProjects.map((project) => (
             <Card
               key={project.title}
               className="px-8 pt-8 pb-0 md:pt-12 md:px-10 lg:pt-16 lg:px-20"
@@ -171,16 +244,9 @@ export const ProjectsSection = () => {
                   <h3 className="font-serif text-2xl mt-2 md:mt-5 md:text-4xl">
                     {project.title}
                   </h3>
-                  <ul className="flex flex-wrap gap-2 mt-4" aria-label="Tech stack">
-                    {project.stack.map((tech) => (
-                      <li
-                        key={tech}
-                        className="text-xs font-semibold text-white/70 border border-white/15 rounded-full px-2.5 py-1"
-                      >
-                        {tech}
-                      </li>
-                    ))}
-                  </ul>
+                  <div className="mt-4">
+                    <StackChips stack={project.stack} />
+                  </div>
                   <hr className="border-t-2 border-white/5 mt-4 md:mt-5" />
                   <ul className="flex flex-col gap-4 mt-4 md:mt-5">
                     {project.results.map((result, index) => (
@@ -226,10 +292,53 @@ export const ProjectsSection = () => {
                     />
                   ) : project.visual === "arrow-diff" ? (
                     <ArrowDiffPanel />
+                  ) : project.visual === "latency-histogram" ? (
+                    <LatencyPanel />
                   ) : null}
                 </div>
               </div>
             </Card>
+          ))}
+        </div>
+
+        <h3 className="mt-24 text-center uppercase font-semibold tracking-widest text-sm text-white/60">
+          More Projects
+        </h3>
+        <div className="mt-8 grid gap-6 md:grid-cols-3">
+          {moreProjects.map((project) => (
+            <a
+              key={project.title}
+              href={project.link.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${project.title}: ${project.link.label}`}
+              className="group block rounded-3xl transition duration-200 hover:-translate-y-1 active:scale-[.98]"
+            >
+              <Card className="h-full p-0 md:p-0 lg:p-0 flex flex-col group-hover:after:outline-emerald-300/40">
+                <div className="aspect-[16/10] overflow-hidden border-b border-white/10 bg-gray-950">
+                  <Image
+                    src={project.image}
+                    alt=""
+                    sizes="(min-width: 768px) 33vw, 100vw"
+                    className="w-full h-full object-cover object-left-top transition duration-300 group-hover:scale-[1.03]"
+                  />
+                </div>
+                <div className="flex flex-col flex-1 p-6">
+                  <div className="bg-gradient-to-r from-emerald-300 to-sky-400 font-bold uppercase tracking-widest text-xs text-transparent bg-clip-text">
+                    {project.kind}
+                  </div>
+                  <h4 className="font-serif text-xl mt-2">{project.title}</h4>
+                  <p className="text-sm text-white/60 mt-2 flex-1">{project.summary}</p>
+                  <div className="mt-4">
+                    <StackChips stack={project.stack} />
+                  </div>
+                  <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-white">
+                    {project.link.label}
+                    <ArrowUpRightIcon className="size-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  </span>
+                </div>
+              </Card>
+            </a>
           ))}
         </div>
       </div>
