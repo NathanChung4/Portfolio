@@ -8,6 +8,7 @@ import CheckCircleIcon from "@/assets/icons/check-circle.svg";
 import ArrowUpRightIcon from "@/assets/icons/arrow-up-right.svg";
 import { SectionHeader } from "@/components/SectionHeader";
 import { Card } from "@/components/Card";
+import { MatchingEnginePanel } from "@/components/MatchingEnginePanel";
 
 type ProjectLink = { label: string; href: string };
 
@@ -19,7 +20,7 @@ type FeaturedProject = {
   primary: ProjectLink;
   secondary?: ProjectLink;
   image?: StaticImageData;
-  visual?: "arrow-diff" | "latency-histogram";
+  visual?: "arrow-diff" | "order-book";
 };
 
 type MoreProject = {
@@ -76,7 +77,7 @@ const featuredProjects: FeaturedProject[] = [
       label: "View on GitHub",
       href: "https://github.com/NathanChung4/cpp-matching-engine",
     },
-    visual: "latency-histogram",
+    visual: "order-book",
   },
   {
     kind: "Open Source · Merged",
@@ -189,22 +190,6 @@ const ArrowDiffPanel = () => (
   </div>
 );
 
-// The benchmark chart straight from the repo's results/latency_histogram.svg.
-const LatencyPanel = () => (
-  <div className={panelClass}>
-    <PanelBar label="results/latency_histogram.svg" />
-    {/* eslint-disable-next-line @next/next/no-img-element */}
-    <img
-      src="/images/matching-engine-latency.svg"
-      alt="Per-order latency histogram: p50 42 ns, p99 166 ns, p99.9 250 ns over 1,000,000 orders"
-      width={880}
-      height={500}
-      loading="lazy"
-      className="w-full h-auto"
-    />
-  </div>
-);
-
 const StackChips = ({ stack, label = "Tech stack" }: { stack: string[]; label?: string }) => (
   <ul className="flex flex-wrap gap-2" aria-label={label}>
     {stack.map((tech) => (
@@ -236,8 +221,12 @@ export const ProjectsSection = () => {
               key={project.title}
               className="px-8 pt-8 pb-0 md:pt-12 md:px-10 lg:pt-16 lg:px-20"
             >
-              <div className="lg:grid lg:grid-cols-2 lg:gap-16">
-                <div className="lg:pb-16">
+              <div
+                className={
+                  project.visual === "order-book" ? "" : "lg:grid lg:grid-cols-2 lg:gap-16"
+                }
+              >
+                <div className={project.visual === "order-book" ? "lg:pb-10" : "lg:pb-16"}>
                   <div className="bg-gradient-to-r from-emerald-300 to-sky-400 inline-flex gap-2 font-bold uppercase tracking-widest text-sm text-transparent bg-clip-text">
                     <span>{project.kind}</span>
                   </div>
@@ -292,8 +281,8 @@ export const ProjectsSection = () => {
                     />
                   ) : project.visual === "arrow-diff" ? (
                     <ArrowDiffPanel />
-                  ) : project.visual === "latency-histogram" ? (
-                    <LatencyPanel />
+                  ) : project.visual === "order-book" ? (
+                    <MatchingEnginePanel />
                   ) : null}
                 </div>
               </div>

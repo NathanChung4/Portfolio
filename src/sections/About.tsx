@@ -4,8 +4,6 @@ import { Card } from "@/components/Card";
 import atomicHabitsBook from "@/assets/images/atomicHabits.jpg";
 import mereBook from "@/assets/images/mereChristianity.jpg";
 import toolsBook from "@/assets/images/tools.jpg";
-import nextArrow from "@/assets/icons/next.svg";
-import backArrow from "@/assets/icons/back.svg";
 import Image from "next/image";
 import JavascriptIcon from "@/assets/icons/square-js.svg";
 import ReactIcon from "@/assets/icons/react.svg";
@@ -22,187 +20,76 @@ import postgresIcon from "@/assets/icons/postgresql.svg";
 import scikitLearnIcon from "@/assets/icons/scikitlearn.svg";
 import githubActionsIcon from "@/assets/icons/githubactions.svg";
 import tailwindIcon from "@/assets/icons/tailwindcss.svg";
-import Keller from "@/assets/images/mapOne.png"
+import Keller from "@/assets/images/mapOne.png";
 import smileImage from "@/assets/images/smile.png";
 import { CardHeader } from "@/components/CardHeader";
-import { ToolboxItems } from "@/components/ToolboxItems";
-import { motion, useReducedMotion } from "framer-motion";
-import { useRef, useEffect, useState, useCallback } from "react";
+import { useState } from "react";
 
-const toolboxItems = [
-  {
-    title: "Python",
-    iconType: pythonIcon,
-  },
-  {
-    title: "FastAPI",
-    iconType: fastApiIcon,
-  },
-  {
-    title: "Docker",
-    iconType: dockerIcon,
-  },
-  {
-    title: "PostgreSQL",
-    iconType: postgresIcon,
-  },
-  {
-    title: "scikit-learn",
-    iconType: scikitLearnIcon,
-  },
-  {
-    title: "TypeScript",
-    iconType: typeScriptIcon,
-  },
-  {
-    title: "JavaScript",
-    iconType: JavascriptIcon,
-  },
-  {
-    title: "React",
-    iconType: ReactIcon,
-  },
-  {
-    title: "Next.js",
-    iconType: nextjsIcon,
-  },
-  {
-    title: "TailwindCSS",
-    iconType: tailwindIcon,
-  },
-  {
-    title: "Git",
-    iconType: gitIcon,
-  },
-  {
-    title: "GitHub Actions",
-    iconType: githubActionsIcon,
-  },
-  {
-    title: "Java",
-    iconType: javaIcon,
-  },
-  {
-    title: "C++",
-    iconType: cPlusPlusIcon,
-  },
-  {
-    title: "C#",
-    iconType: cSharpIcon,
-  },
+type Tool = { title: string; icon?: React.ElementType };
+
+// Roughly strongest first.
+const toolbox: Tool[] = [
+  { title: "Python", icon: pythonIcon },
+  { title: "C++", icon: cPlusPlusIcon },
+  { title: "Go" },
+  { title: "TypeScript", icon: typeScriptIcon },
+  { title: "FastAPI", icon: fastApiIcon },
+  { title: "PostgreSQL", icon: postgresIcon },
+  { title: "Docker", icon: dockerIcon },
+  { title: "React", icon: ReactIcon },
+  { title: "Next.js", icon: nextjsIcon },
+  { title: "scikit-learn", icon: scikitLearnIcon },
+  { title: "GitHub Actions", icon: githubActionsIcon },
+  { title: "Git", icon: gitIcon },
+  { title: "Prometheus / Grafana" },
+  { title: "JavaScript", icon: JavascriptIcon },
+  { title: "TailwindCSS", icon: tailwindIcon },
+  { title: "Java", icon: javaIcon },
+  { title: "C#", icon: cSharpIcon },
 ];
 
 const books = [
-  {
-    title: "Mere Christianity",
-    author: "C.S. Lewis",
-    image: mereBook,
-  },
-  {
-    title: "Atomic Habits",
-    author: "James Clear",
-    image: atomicHabitsBook,
-  },
-  {
-    title: "Tools of Titans",
-    author: "Tim Ferriss",
-    image: toolsBook,
-  },
+  { title: "Mere Christianity", author: "C.S. Lewis", image: mereBook },
+  { title: "Atomic Habits", author: "James Clear", image: atomicHabitsBook },
+  { title: "Tools of Titans", author: "Tim Ferriss", image: toolsBook },
+];
+
+// Edit these whenever they change; the date tells visitors how fresh they are.
+const NOW_UPDATED = "Dec 2026";
+const now = [
+  "Junior in Computer Science at Texas A&M",
+  "Working on my next Apache Arrow contribution",
+  "Learning game theory by building poker solvers",
+  "Leading a freshman small group with AAIV",
 ];
 
 const hobbies = [
-  {
-    title: "Basketball",
-    emoji: "🏀",
-    left: "5%",
-    top: "5%",
-  },
-  {
-    title: "Cooking",
-    emoji: "🍳",
-    left: "50%",
-    top: "5%",
-  },
-  {
-    title: "Hiking",
-    emoji: "🥾",
-    left: "35%",
-    top: "40%",
-  },
-  {
-    title: "Gaming",
-    emoji: "🎮",
-    left: "10%",
-    top: "35%",
-  },
-  {
-    title: "Music",
-    emoji: "🎵",
-    left: "70%",
-    top: "45%",
-  },
-  {
-    title: "Fitness",
-    emoji: "🏋️‍♂️",
-    left: "5%",
-    top: "65%",
-  },
-  {
-    title: "Reading",
-    emoji: "📚",
-    left: "45%",
-    top: "70%",
-  },
-  {
-    title: "Fishing",
-    emoji: "🎣",
-    left: "75%",
-    top: "70%",
-  },
+  "🏀 Basketball",
+  "🍳 Cooking",
+  "🥾 Hiking",
+  "🎮 Gaming",
+  "🎵 Music",
+  "🏋️ Fitness",
+  "📚 Reading",
+  "🎣 Fishing",
 ];
 
 export const AboutSection = () => {
-  const constraintRef = useRef<HTMLDivElement>(null);
-  const [containerDimensions, setContainerDimensions] = useState({ width: 0, height: 0 });
-  const [isInitialized, setIsInitialized] = useState(false);
   const [currentBookIndex, setCurrentBookIndex] = useState(0);
-  const reduceMotion = useReducedMotion();
+  const nextBook = () => setCurrentBookIndex((prev) => (prev + 1) % books.length);
+  const prevBook = () => setCurrentBookIndex((prev) => (prev - 1 + books.length) % books.length);
 
-  const nextBook = () => {
-    setCurrentBookIndex((prev) => (prev + 1) % books.length);
-  };
-
-  const prevBook = () => {
-    setCurrentBookIndex((prev) => (prev - 1 + books.length) % books.length);
-  };
-
-  useEffect(() => {
-    const updateDimensions = () => {
-      if (constraintRef.current) {
-        const { width, height } = constraintRef.current.getBoundingClientRect();
-        setContainerDimensions({ width, height });
-        
-        if (width > 0 && height > 0 && !isInitialized) {
-          setIsInitialized(true);
-        }
-      }
-    };
-
-    updateDimensions();
-    window.addEventListener('resize', updateDimensions);
-    return () => window.removeEventListener('resize', updateDimensions);
-  }, [isInitialized]);
   return (
-    <div id="about" className="py-20 lg:py-28">
+    <section id="about" className="py-20 lg:py-28">
       <div className="container">
         <SectionHeader
-          title="A Glimpse Into My World"
-          subtitle="About Me"
+          title="A Bit About Me"
+          subtitle="About"
           description="I grew up in Keller, Texas, and I'm studying Computer Science at Texas A&M. I spent most of 2026 as a software engineer intern at AMD in Austin. Outside of code, I'm usually playing basketball, cooking, or reading."
         />
         <div className="mt-20 flex flex-col gap-8">
-          <div className="grid grid-cols-1 gap-8 md:grid-cols-5 md:gap-8 lg:grid-cols-3">
-            <Card className="h-[320px] md:col-span-2 lg:col-span-1">
+          <div className="grid grid-cols-1 gap-8 md:grid-cols-5 lg:grid-cols-3">
+            <Card className="min-h-[320px] md:col-span-2 lg:col-span-1 pb-8">
               <CardHeader
                 title="My Reads"
                 className="pt-0 -mb-2 -mt-3.5 items-center md:items-start"
@@ -217,11 +104,10 @@ export const AboutSection = () => {
                     <span className="text-white text-xl font-bold">←</span>
                   </button>
                   <div className="w-32 h-40 relative flex items-center justify-center">
-                    <Image 
-                      src={books[currentBookIndex].image} 
+                    <Image
+                      src={books[currentBookIndex].image}
                       alt={`${books[currentBookIndex].title} book cover`}
                       className="rounded-2xl shadow-lg max-w-full max-h-full object-contain"
-                      priority
                     />
                   </div>
                   <button
@@ -236,110 +122,83 @@ export const AboutSection = () => {
                   <h4 className="font-medium text-sm text-white/90">
                     {books[currentBookIndex].title}
                   </h4>
-                  <p className="text-xs text-white/60 mt-1">
-                    by {books[currentBookIndex].author}
-                  </p>
+                  <p className="text-xs text-white/60 mt-1">by {books[currentBookIndex].author}</p>
                 </div>
                 <div className="flex gap-2 mt-2">
-                  {books.map((_, index) => (
+                  {books.map((book, index) => (
                     <button
-                      key={index}
+                      key={book.title}
                       onClick={() => setCurrentBookIndex(index)}
                       className={`relative w-3 h-3 rounded-full transition-colors after:absolute after:-inset-1.5 after:content-[''] ${
-                        index === currentBookIndex 
-                          ? 'bg-white' 
-                          : 'bg-white/30 hover:bg-white/50'
+                        index === currentBookIndex ? "bg-white" : "bg-white/30 hover:bg-white/50"
                       }`}
-                      aria-label={`Go to book ${index + 1}`}
+                      aria-label={`Show ${book.title}`}
                     />
                   ))}
                 </div>
               </div>
             </Card>
-            <Card className="h-[320px] md:col-span-3 overflow-hidden lg:col-span-2">
+
+            <Card className="md:col-span-3 lg:col-span-2 pb-8 md:pb-10">
               <CardHeader
                 title="My Toolbox"
                 description="The languages, frameworks, and tools I reach for most."
                 className="md:py-0"
               />
-              <div className="mt-6 -mx-8 md:-mx-10 lg:-mx-20">
-                <ToolboxItems
-                  items={toolboxItems}
-                  className=""
-                  itemsWrapperClassName="animate-move-left [animation-duration:30s]"
-                />
-                <ToolboxItems
-                  items={toolboxItems}
-                  className="mt-6"
-                  itemsWrapperClassName="animate-move-right [animation-duration:15s]"
-                />
-              </div>
-            </Card>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-5 gap-8 lg:grid-cols-3">
-            <Card className="h-[320px] p-0 flex flex-col md:col-span-3 lg:col-span-2">
-              <CardHeader
-                title="Beyond the Code"
-                description="What I’m up to when I’m not coding."
-                className="sm:px-4 px-2 py-6 md:py-0"
-              />
-              <div className="relative flex-1 pl-4 pr-8 lg:pl-2" ref={constraintRef}>
-                {hobbies.map((hobby, index) => {
-                  const maxX = Math.max(0, containerDimensions.width - 160); // Even more buffer
-                  const maxY = Math.max(0, containerDimensions.height - 60); // Even more buffer
-                  
+              <ul className="mt-6 flex flex-wrap gap-2.5 lg:-mx-6">
+                {toolbox.map((tool) => {
+                  const Icon = tool.icon;
                   return (
-                    <motion.div
-                      key={hobby.title}
-                      className="inline-flex items-center gap-2 px-6 bg-gradient-to-r from-emerald-300 to-sky-400 rounded-full py-1.5 absolute"
-                      initial={{
-                        x: (index * 50) % maxX,
-                        y: (index * 30) % maxY,
-                      }}
-                      animate={
-                        !reduceMotion && isInitialized && containerDimensions.width > 0
-                          ? {
-                              x: [
-                                (index * 50) % maxX,
-                                (index * 80 + 100) % maxX,
-                                (index * 120 + 200) % maxX,
-                                (index * 90 + 150) % maxX,
-                                (index * 60 + 80) % maxX,
-                                (index * 50) % maxX,
-                              ],
-                              y: [
-                                (index * 30) % maxY,
-                                (index * 60 + 80) % maxY,
-                                (index * 40 + 120) % maxY,
-                                (index * 70 + 30) % maxY,
-                                (index * 50 + 90) % maxY,
-                                (index * 30) % maxY,
-                              ],
-                            }
-                          : {}
-                      }
-                      transition={{
-                        duration: 10 + index * 1.5,
-                        repeat: Infinity,
-                        ease: "linear",
-                      }}
+                    <li
+                      key={tool.title}
+                      className="inline-flex items-center gap-2 py-1.5 px-3 border border-white/10 rounded-lg text-sm font-semibold"
                     >
-                      <span className="font-medium text-gray-950">
-                        {hobby.title}
-                      </span>
-                      <span>{hobby.emoji}</span>
-                    </motion.div>
+                      {Icon && <Icon className="size-5 fill-[url(#tech-icon-gradient)]" aria-hidden="true" />}
+                      {tool.title}
+                    </li>
                   );
                 })}
-              </div>
+              </ul>
+              <svg className="size-0 absolute" aria-hidden="true">
+                <linearGradient id="tech-icon-gradient">
+                  <stop offset="0%" stopColor="rgb(110 231 183)" />
+                  <stop offset="100%" stopColor="rgb(56 189 248)" />
+                </linearGradient>
+              </svg>
             </Card>
-            <Card className="h-[320px] !p-0 relative md:col-span-2 overflow-hidden lg:col-span-1">
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-5 gap-8 lg:grid-cols-3">
+            <Card className="md:col-span-3 lg:col-span-2 pb-8 md:pb-10">
+              <div className="flex items-baseline justify-between gap-4">
+                <CardHeader title="Now" className="md:py-0" />
+                <span className="text-xs text-white/50 shrink-0">Updated {NOW_UPDATED}</span>
+              </div>
+              <ul className="mt-5 flex flex-col gap-2.5 lg:-mx-6">
+                {now.map((item) => (
+                  <li key={item} className="flex gap-3 text-sm md:text-base text-white/80">
+                    <span className="mt-2 size-1.5 rounded-full bg-gradient-to-r from-emerald-300 to-sky-400 shrink-0" aria-hidden="true" />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+              <ul className="mt-6 flex flex-wrap gap-2 lg:-mx-6" aria-label="Hobbies">
+                {hobbies.map((h) => (
+                  <li
+                    key={h}
+                    className="text-xs font-semibold text-gray-950 bg-gradient-to-r from-emerald-300 to-sky-400 rounded-full px-3 py-1"
+                  >
+                    {h}
+                  </li>
+                ))}
+              </ul>
+            </Card>
+            <Card className="min-h-[320px] !p-0 relative md:col-span-2 overflow-hidden lg:col-span-1">
               <Image
                 src={Keller}
                 alt="Map of Keller, Texas, where I grew up"
-                className="h-full w-full object-cover object-center"
+                className="absolute inset-0 h-full w-full object-cover object-center"
                 quality={100}
-                priority
               />
               <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 size-20 rounded-full after:content-[''] after:absolute after:inset-0 after:outline after:outline-2 after:-outline-offset-2 after:rounded-full after:outline-gray-950/30 flex items-center justify-center">
                 <div className="absolute inset-0 rounded-full bg-gradient-to-r from-emerald-300 to-sky-400 -z-20 animate-ping [animation-duration:2s]"></div>
@@ -349,13 +208,12 @@ export const AboutSection = () => {
                   alt=""
                   className="w-16 h-17 pb-2.5 pl-0.5 object-contain rounded-full relative z-10"
                   quality={100}
-                  priority
                 />
               </div>
             </Card>
           </div>
         </div>
       </div>
-    </div>
+    </section>
   );
 };

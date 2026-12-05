@@ -1,5 +1,6 @@
 import ArrowUpRightIcon from "@/assets/icons/arrow-up-right.svg";
 import grainImage from "@/assets/images/grain.jpg";
+import { CopyEmail } from "@/components/CopyEmail";
 
 const contactLinks = [
   {
@@ -36,12 +37,8 @@ export const ContactSection = () => {
                 I&apos;m always interested in discussing new opportunities,
                 collaborating on projects, or just talking about tech. Feel free
                 to reach out at{" "}
-                <a
-                  href="mailto:nathanwjchung@gmail.com"
-                  className="font-semibold underline inline-block py-1"
-                >
-                  nathanwjchung@gmail.com
-                </a>
+                <br className="md:hidden" />
+                <CopyEmail email="nathanwjchung@gmail.com" />
               </p>
             </div>
             <div className="flex flex-col gap-3">

@@ -22,8 +22,20 @@ export const Footer = () => {
       <div className="border-t border-white/15"></div>
       <div className="max-w-full px-11 relative z-10">
         <div className="py-6 text-sm flex flex-col md:flex-row justify-between items-center gap-4 md:gap-8">
-          <div className="text-white/60">
-            &copy; {new Date().getFullYear()} Nathan Chung
+          <div className="text-white/60 text-center md:text-left">
+            <div>&copy; {new Date().getFullYear()} Nathan Chung · Last updated Dec 2026</div>
+            <div className="mt-1 text-xs text-white/50">
+              Built with Next.js, TypeScript and Tailwind. The order book demo is a TypeScript port of my{" "}
+              <a
+                href="https://github.com/NathanChung4/cpp-matching-engine"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline hover:text-white"
+              >
+                C++ matching engine
+              </a>
+              .
+            </div>
           </div>
           <nav className="flex flex-col md:flex-row items-center gap-4 md:gap-8">
             {footerLinks.map((link) => (

@@ -2,9 +2,6 @@ import laptopImage from "@/assets/images/laptop.png";
 import Image from "next/image";
 import ArrowDown from "@/assets/icons/arrow-down.svg";
 import grainImage from "@/assets/images/grain.jpg";
-import StarIcon from "@/assets/icons/star.svg";
-import { HeroOrbit } from "@/components/HeroOrbit";
-import SparkleIcon from "@/assets/icons/sparkle.svg";
 import CvIcon from "@/assets/icons/resume.svg";
 import LinkedInIcon from "@/assets/icons/linkedIn.svg";
 import GithubIcon from "@/assets/icons/github.svg";
@@ -13,7 +10,7 @@ export const HeroSection = () => {
   return (
     <div
       id="home"
-      className="py-32 md:py-48 lg:py-60 relative z-0 overflow-x-clip"
+      className="pt-32 pb-24 md:pt-44 md:pb-32 lg:pt-52 lg:pb-40 relative z-0 overflow-x-clip"
     >
       <div
         className="absolute inset-0"
@@ -28,89 +25,8 @@ export const HeroSection = () => {
           className="absolute inset-0 -z-30 opacity-5"
           style={{ backgroundImage: `url(${grainImage.src})` }}
         ></div>
-        <div className="size-[620px] hero-ring"></div>
-        <div className="size-[820px] hero-ring"></div>
-        <div className="size-[1020px] hero-ring"></div>
-        <div className="size-[1220px] hero-ring"></div>
-        <HeroOrbit
-          size={430}
-          rotation={-14}
-          shouldOrbit
-          orbitDuration="30s"
-          shouldSpin
-          spinDuration="3s"
-        >
-          <SparkleIcon className="size-8 text-emerald-300/20" />
-        </HeroOrbit>
-        <HeroOrbit
-          size={440}
-          rotation={79}
-          shouldOrbit
-          orbitDuration="32s"
-          shouldSpin
-          spinDuration="3s"
-        >
-          <SparkleIcon className="size-5 text-emerald-300/20" />
-        </HeroOrbit>
-        <HeroOrbit size={520} rotation={-41} shouldOrbit orbitDuration="34s">
-          <div className="size-2 rounded-full bg-emerald-300/20" />
-        </HeroOrbit>
-        <HeroOrbit
-          size={530}
-          rotation={178}
-          shouldOrbit
-          orbitDuration="36s"
-          shouldSpin
-          spinDuration="3s"
-        >
-          <SparkleIcon className="size-10 text-emerald-300/20" />
-        </HeroOrbit>
-        <HeroOrbit
-          size={550}
-          rotation={20}
-          shouldOrbit
-          orbitDuration="38s"
-          shouldSpin
-          spinDuration="6s"
-        >
-          <StarIcon className="size-12 text-emerald-300" />
-        </HeroOrbit>
-        <HeroOrbit
-          size={590}
-          rotation={98}
-          shouldOrbit
-          orbitDuration="40s"
-          shouldSpin
-          spinDuration="6s"
-        >
-          <StarIcon className="size-8 text-emerald-300" />
-        </HeroOrbit>
-        <HeroOrbit size={650} rotation={-5} shouldOrbit orbitDuration="42s">
-          <div className="size-2 rounded-full bg-emerald-300/20" />
-        </HeroOrbit>
-        <HeroOrbit
-          size={710}
-          rotation={144}
-          shouldOrbit
-          orbitDuration="44s"
-          shouldSpin
-          spinDuration="3s"
-        >
-          <SparkleIcon className="size-14 text-emerald-300/20" />
-        </HeroOrbit>
-        <HeroOrbit size={720} rotation={85} shouldOrbit orbitDuration="46s">
-          <div className="size-3 rounded-full bg-emerald-300/20" />
-        </HeroOrbit>
-        <HeroOrbit
-          size={800}
-          rotation={-72}
-          shouldOrbit
-          orbitDuration="48s"
-          shouldSpin
-          spinDuration="6s"
-        >
-          <StarIcon className="size-28 text-emerald-300" />
-        </HeroOrbit>
+        {/* One soft glow instead of the template's orbiting stars and rings */}
+        <div className="absolute left-1/2 top-[38%] -translate-x-1/2 -translate-y-1/2 size-[720px] rounded-full bg-[radial-gradient(circle,rgba(110,231,183,0.10),rgba(56,189,248,0.05)_40%,transparent_70%)]" />
       </div>
       <div className="container relative z-10">
         <div className="flex flex-col items-center">
@@ -154,19 +70,23 @@ export const HeroSection = () => {
             <span aria-hidden="true">👋</span>
             <span>Let&apos;s Connect</span>
           </a>
-        </div>
-
-        <div className="flex justify-center items-center mt-8 gap-6">
           <a
             href="/resume.pdf"
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="Résumé (PDF)"
-            title="Résumé"
-            className="flex items-center justify-center w-12 h-12 bg-white/10 backdrop-blur border border-white/15 rounded-full hover:bg-white/20 transition-colors"
+            className="inline-flex items-center gap-2 border border-white/15 px-6 h-12 rounded-xl font-semibold transition duration-200 hover:-translate-y-1 hover:shadow-lg hover:shadow-emerald-300/50 active:scale-[.97]"
           >
-            <CvIcon className="w-6 h-6 fill-[url(#cv-icon-gradient)]" />
+            <CvIcon className="size-5 fill-[url(#cv-icon-gradient)]" />
+            <span>Résumé</span>
           </a>
+        </div>
+        <p className="mt-6 text-center text-sm text-white/60">
+          <a href="#order-book" className="underline decoration-emerald-300/60 underline-offset-4 hover:text-white">
+            Try the live order book from my C++ matching engine ↓
+          </a>
+        </p>
+
+        <div className="flex justify-center items-center mt-8 gap-6">
           <a
             href="https://www.linkedin.com/in/nathan-chung4/"
             target="_blank"
